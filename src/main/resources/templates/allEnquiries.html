@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  </head>
+  <body>
+	  <div class="container">
+	<ul class="nav">
+  <li class="nav-item">
+    <a class="nav-link active" aria-current="page" href="dashboard">Dashboard</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="allEnquiries">View Enquiry</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="logout">Logout</a>
+  </li>
+  
+</ul>
+	<form th:action="@{/filter-enqs}" th:object="${viewEnqFilters}" method="post">
+		<table >
+			<tr>
+				<td>
+					Course Name:
+						<select th:field="*{courseName}">
+							<option value="">select</option>
+							<option value="java">Java</option>
+							<option value="python">Python</option>
+							<option value=".net">.Net</option>
+							<option value="devops">Devops</option>
+						</select>
+					</td>
+				
+					<td>
+						Class Mode:
+						<select th:field="*{classMode}">
+							<option value="">select</option>
+							<option value="offline">offline</option>
+							<option value="online">online</option>
+						</select>
+					</td>
+				
+				
+					<td>
+						Enquiry Status:
+						<select th:field="*{enquiryStatus}">
+							<option value="">select</option>
+							<option value="Open">Open</option>
+							<option value="Enrolled">Enrolled</option>
+							<option value="Lost">Lost</option>
+						</select>
+					</td>
+					<td>
+						<button type="submit" class="btn btn-primary">Submit</button>
+					</td>
+				
+			</tr>
+		</table>
+	</form>
+		  <h2>View All Enquiries here</h2>
+		 <table class="table table-striped-columns">
+			 <thead class="table-dark">
+				 <tr>
+					 <th>S.No</th>
+					 <th>Name</th>
+					 <th>Phone Number</th>
+					 <th>Course Name</th>
+					 <th>Class Mode</th>
+					 <th>Enquiry Status</th>
+					 <th>Edit</th>
+				 </tr>
+			 </thead>
+			 <tbody>
+				 <tr th:each="enq,indexStart:${enqList}">
+					 <td th:text="${indexStart.index+1}"></td>
+					<td th:text="${enq.getStudentName}"></td>
+					<td th:text="${enq.getPhoneNumber}"></td>
+					<td th:text="${enq.getCourseName}"></td>
+					<td th:text="${enq.getClassMode}"></td>
+					<td th:text="${enq.getEnquiryStatus}"></td>
+					<td>
+						<a th:href="@{'/edit-enqs?enqId='+${enq.getEnquiryId}}">Edit</a>	
+					</td>
+				 </tr>
+				 <tr>
+					 <td th:if="${enqList.size==0}">No Records found</td>
+				 </tr>
+			 </tbody>
+		 </table>
+	  </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
